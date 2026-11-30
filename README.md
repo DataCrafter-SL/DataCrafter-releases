@@ -10,9 +10,9 @@ Browse the [Releases](https://github.com/DataCrafter-SL/DataCrafter-releases/rel
 
 - `datacrafter-server-X.Y.Z.zip` - Server bundle. Contains the server JAR, the web client and the Excel add-in it serves, launch scripts (`bin/run.bat`, `bin/run.sh`, `bin/stop.bat`, `bin/stop.sh`), schema, password, backup and update tools, and a default `DataCrafter.properties`. Run `bin\run.bat` (Windows) or `bin/run.sh` (Linux/macOS) after extracting, then read `QUICKSTART.md`.
 
-  The zip includes a 30-day trial `DataCrafter.key`, so the server starts straight away. For a full licence key, contact the vendor, and replace the trial `DataCrafter.key` beside `datacrafter-server.jar` with it.
+  The server needs no licence key (since 0.98.35). Its first start creates the SUPER account with a one-time password in `secrets/initial-super-password.txt`; `QUICKSTART.md` walks through the first sign-in.
 
-- `datacrafter-client-X.Y.Z.zip` - Desktop client bundle. Contains the desktop client JAR and launch scripts (`run.bat`, `run.sh`). Connects to a running DataCrafter server.
+Everyone uses DataCrafter in a browser, at the server's own address. Since 0.99.0 there is no desktop client. The last release with the desktop client, **0.98.35**, stays on the Releases page with its `datacrafter-client-0.98.35.zip`.
 
 ## Container image
 
@@ -24,16 +24,16 @@ docker pull ghcr.io/datacrafter-sl/datacrafter:latest
 docker run -d --name datacrafter -p 127.0.0.1:8080:8080 -v datacrafter-data:/data --memory 2g --stop-timeout 45 ghcr.io/datacrafter-sl/datacrafter:latest
 ```
 
-Then open http://localhost:8080 and sign in as `trial` / `trial`.
+Then read the one-time password with `docker exec datacrafter cat secrets/initial-super-password.txt`,
+open http://localhost:8080 and sign in as `SUPER` with it. The server asks for a new password first.
 
 `latest` names the newest release. Each release also has its own tag, `X.Y.Z`; use that in a
 command you keep. The registry keeps the three newest releases; for an older one, use its zip.
 
-The image runs the same 30-day trial key as the zip, H2 only, under the terms in
-`LICENSE-TRIAL.txt` (in the container at `/data/LICENSE-TRIAL.txt`). Its
+The image needs no licence key and carries the same `LICENSE` and `NOTICE` as the zip. Its
 `/data/THIRD-PARTY-NOTICES-IMAGE.txt` lists the Java runtime and Linux packages it holds. The
 server zip's `README.md`, section "Running it in a container", covers upgrades, backups and
-everything else. An image with the Standard key comes with the first free release.
+everything else.
 
 ## Requirements
 
